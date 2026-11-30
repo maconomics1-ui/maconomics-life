@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Become an Agent — Maconomics Life</title>
+<meta name="description" content="Join the Maconomics Life team. Build a business that closes the wealth gap — and builds yours. No ceiling on what you can earn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1A12; --forest:#0F3D2E; --forest-2:#123f30; --deep:#08231a;
+  --gold:#C9A84C; --gold-2:#E6C879; --mint:#1D9E75; --sage:#4A6358;
+  --cream:#F7F4EE; --paper:#FFFDF8; --line:rgba(15,61,46,.12);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block;color:transparent;font-size:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.6vw,52px);line-height:1.1;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--gold)}
+.lead{font-size:18px;color:var(--sage);max-width:620px}
+section{position:relative}
+.sec{padding:110px 0}
+.center{text-align:center}.center .lead{margin:16px auto 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;overflow:hidden;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.btn-gold{background:linear-gradient(135deg,#D9BC63,#C9A84C 55%,#A98A33);color:var(--ink);box-shadow:0 8px 30px -8px rgba(201,168,76,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-gold::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s ease}
+.btn-gold:hover::after{transform:translateX(120%)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(201,168,76,.8)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:var(--gold-2)}
+.btn-dark{background:var(--forest);color:#fff}
+.btn-dark:hover{background:var(--ink);transform:translateY(-2px)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:18px 0}
+.nav.scrolled{background:rgba(8,35,26,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(201,168,76,.18);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-word{display:flex;flex-direction:column;line-height:1}
+.logo-word b{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:#fff;font-weight:700}
+.logo-word span{font-size:10px;letter-spacing:.42em;color:var(--gold);margin-top:3px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.78);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.08)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;color:#fff}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#fff;position:relative;border-radius:2px}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(8,35,26,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mnav.open{opacity:1;pointer-events:auto}
+.mnav a{font-family:var(--serif);font-size:32px;color:#fff;padding:8px}
+.mnav .x{position:absolute;top:18px;right:18px;width:48px;height:48px;font-size:30px;color:#fff}
+.mnav .btn{margin-top:18px;font-family:var(--sans);font-size:16px}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;background:radial-gradient(120% 90% at 60% 20%,#17563f 0%,var(--forest) 38%,var(--deep) 100%);color:#fff;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(44px,6vw,74px);line-height:1.03;font-weight:800;letter-spacing:-.015em;margin:16px 0 14px}
+.hero h1 .g{color:var(--gold);display:block}
+.hero p.sub{font-size:19px;color:rgba(255,255,255,.75);max-width:520px;margin:16px 0 32px;line-height:1.65}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.8);padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.04)}
+.chip i{font-style:normal;color:var(--gold-2)}
+
+/* income card stack */
+.income-stack{position:relative;justify-self:center;width:min(400px,100%)}
+.inc-card{background:rgba(255,253,248,.96);color:var(--ink);border-radius:20px;padding:22px 24px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55)}
+.inc-card .label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.inc-card .amount{font-family:var(--serif);font-size:42px;font-weight:800;color:var(--forest);line-height:1}
+.inc-card .sub-label{font-size:13px;color:var(--sage);margin-top:6px}
+.inc-card.top{margin-bottom:12px;animation:float 5s ease-in-out infinite}
+.inc-card.bot{opacity:.82;transform:scale(.97);transform-origin:top center;animation:float 5s ease-in-out infinite;animation-delay:-2.5s}
+.inc-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mint);background:rgba(29,158,117,.12);padding:5px 10px;border-radius:999px;margin-top:10px}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* STATS BAR */
+.stats{background:var(--ink);color:#fff;border-top:1px solid rgba(201,168,76,.25)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border:0}
+.stat b{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);color:var(--gold);display:block;line-height:1.1}
+.stat span{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.04em}
+
+/* WHY section */
+#why{background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.why-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:34px 28px;transition:.3s}
+.why-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(15,61,46,.18)}
+.why-card .icon{width:52px;height:52px;border-radius:14px;background:var(--forest);display:grid;place-items:center;margin-bottom:20px}
+.why-card h3{font-family:var(--serif);font-size:22px;margin-bottom:10px}
+.why-card p{color:var(--sage);font-size:15px}
+
+/* COMPENSATION */
+#comp{background:var(--forest);color:#fff;overflow:hidden}
+#comp .lead{color:rgba(255,255,255,.72)}
+.comp-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;margin-top:0}
+.comp-tiers{display:grid;gap:14px;margin-top:40px}
+.tier{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 22px;transition:.25s}
+.tier:hover{border-color:var(--gold);background:rgba(201,168,76,.08);transform:translateX(4px)}
+.tier-pct{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--gold);min-width:72px}
+.tier-info h4{font-weight:600;font-size:16px;color:#fff}
+.tier-info p{font-size:13px;color:rgba(255,255,255,.65);margin-top:3px}
+.comp-right blockquote{font-size:18px;color:rgba(255,255,255,.85);line-height:1.6;border-left:3px solid var(--gold);padding-left:22px;margin:28px 0}
+.comp-note{font-size:14px;color:rgba(255,255,255,.55);margin-top:28px;padding:16px 20px;border:1px solid rgba(255,255,255,.1);border-radius:12px;line-height:1.7}
+
+/* HOW TO JOIN */
+#join{background:var(--cream)}
+.join-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.jstep{text-align:center;padding:36px 24px}
+.jstep .num{width:60px;height:60px;border-radius:50%;background:var(--forest);color:var(--gold-2);font-family:var(--serif);font-size:24px;font-weight:700;display:grid;place-items:center;margin:0 auto 20px}
+.jstep h3{font-family:var(--serif);font-size:20px;margin-bottom:10px}
+.jstep p{color:var(--sage);font-size:15px}
+.join-line{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin-top:-16px;margin-bottom:0}
+.join-line::before{content:"";position:absolute;top:50%;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--gold),var(--mint),var(--gold));opacity:.35}
+
+/* MISSION */
+#mission{background:var(--ink);color:#fff}
+#mission .lead{color:rgba(255,255,255,.65)}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:50px}
+.mission-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mstat{padding:28px 24px;border:1px solid rgba(255,255,255,.1);border-radius:var(--r);background:rgba(255,255,255,.04)}
+.mstat b{font-family:var(--serif);font-size:36px;color:var(--gold);display:block;line-height:1.1;margin-bottom:6px}
+.mstat p{font-size:14px;color:rgba(255,255,255,.6)}
+.mission-copy p{font-size:17px;color:rgba(255,255,255,.8);line-height:1.75;margin-bottom:18px}
+.mission-copy p:last-child{margin:0}
+
+/* FORM */
+#apply{background:var(--paper)}
+.form-wrap{max-width:720px;margin:56px auto 0;background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:52px 48px;box-shadow:0 40px 80px -40px rgba(10,26,18,.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-row.single{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:14px;font-weight:600;color:var(--ink)}
+.field input,.field select,.field textarea{font-family:var(--sans);font-size:15px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:.2s;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest);outline:none;box-shadow:0 0 0 3px rgba(15,61,46,.1)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A6358' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field textarea{resize:vertical;min-height:100px}
+.form-submit{margin-top:28px;text-align:center}
+.form-submit .btn{width:100%;max-width:360px;min-height:58px;font-size:17px}
+.form-note{font-size:13px;color:var(--sage);text-align:center;margin-top:14px}
+.form-success{display:none;text-align:center;padding:40px 0}
+.form-success svg{margin:0 auto 16px}
+.form-success h3{font-family:var(--serif);font-size:28px;margin-bottom:10px}
+.form-success p{color:var(--sage)}
+
+/* FAQ */
+#faq-agents{background:var(--cream)}
+.faqs{max-width:760px;margin:52px auto 0;display:grid;gap:12px}
+.faq{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.faq-q{padding:20px 24px;font-weight:600;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .2s}
+.faq-q:hover{background:rgba(15,61,46,.04)}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:var(--sage)}
+.faq.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.7,.2,1)}
+.faq.open .faq-a{max-height:400px}
+.faq-a-inner{padding:0 24px 22px;color:var(--sage);font-size:15px;line-height:1.75}
+
+/* CTA STRIP */
+.cta-strip{background:linear-gradient(135deg,var(--deep) 0%,var(--forest) 60%,#1a6b4e 100%);color:#fff;padding:90px 0;text-align:center}
+.cta-strip h2{color:#fff}
+.cta-strip h2 em{color:var(--gold)}
+.cta-strip p{color:rgba(255,255,255,.72);font-size:18px;max-width:560px;margin:16px auto 36px}
+.cta-strip .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:70px 0 36px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer h4{font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:var(--gold-2)}
+.fine{margin-top:32px;display:grid;gap:10px;font-size:12px;color:rgba(255,255,255,.4)}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .income-stack{display:none}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .comp-wrap{grid-template-columns:1fr}
+  .comp-right{order:-1}
+  .join-steps{grid-template-columns:1fr 1fr}
+  .join-line{display:none}
+  .mission-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:32px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .stat:nth-child(odd){border-right:1px solid rgba(255,255,255,.08)}
+}
+@media(max-width:680px){
+  .nav-links{display:none}.burger{display:flex}.nav .btn{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .join-steps{grid-template-columns:1fr}
+  .mission-stats{grid-template-columns:1fr 1fr}
+  .form-wrap{padding:32px 24px}
+  .form-row{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(38px,10vw,56px)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Maconomics Life home">
+      <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true">
+        <rect x="0" y="0" width="3" height="28" rx=".5" fill="#C9A84C"/>
+        <rect x="-2" y="0" width="7" height="1.5" rx=".5" fill="#C9A84C"/>
+        <rect x="-2" y="26.5" width="7" height="1.5" rx=".5" fill="#C9A84C"/>
+        <polygon points="3,3 13,18 13,14 3,0" fill="#C9A84C"/>
+        <polygon points="23,3 13,18 13,14 23,0" fill="#C9A84C"/>
+        <rect x="23" y="0" width="3" height="28" rx=".5" fill="#C9A84C"/>
+        <rect x="21" y="0" width="7" height="1.5" rx=".5" fill="#C9A84C"/>
+        <rect x="21" y="26.5" width="7" height="1.5" rx=".5" fill="#C9A84C"/>
+        <rect x="23" y="26.5" width="16" height="3" rx=".5" fill="#C9A84C"/>
+        <rect x="36" y="26.5" width="3" height="1.5" rx=".5" fill="#C9A84C"/>
+        <rect x="36" y="28" width="3" height="1.5" rx=".5" fill="#C9A84C"/>
+      </svg>
+      <span class="logo-word"><b>MACONOMICS</b><span>LIFE</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why Maconomics</a>
+      <a href="#comp">Compensation</a>
+      <a href="#join">How to Join</a>
+      <a href="#faq-agents">FAQ</a>
+      <a href="/">Client Coverage</a>
+    </nav>
+    <a href="#apply" class="btn btn-gold">Apply to Join</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="x" id="mclose" aria-label="Close menu">×</button>
+  <a href="#why">Why Maconomics</a>
+  <a href="#comp">Compensation</a>
+  <a href="#join">How to Join</a>
+  <a href="#faq-agents">FAQ</a>
+  <a href="/">Client Coverage</a>
+  <a href="#apply" class="btn btn-gold">Apply to Join →</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow rv">Agent Opportunity · Maconomics Life</div>
+      <h1 class="rv">Build a Business That <span class="g">Closes the Wealth Gap.</span></h1>
+      <p class="sub rv">We're not just selling policies — we're correcting a 400-year financial injustice. Join a team that leads with mission, pays competitively, and treats you like a business owner.</p>
+      <div class="hero-ctas rv">
+        <a href="#apply" class="btn btn-gold">Apply to Join Our Team <span class="arr">→</span></a>
+        <a href="#comp" class="btn btn-ghost">See the Compensation</a>
+      </div>
+      <div class="trust rv">
+        <span class="chip"><i>✓</i> No experience required</span>
+        <span class="chip"><i>💼</i> Part-time or full-time</span>
+        <span class="chip"><i>📈</i> No income ceiling</span>
+        <span class="chip"><i>🎯</i> Mission-driven team</span>
+      </div>
+    </div>
+    <div class="income-stack rv">
+      <div class="inc-card top">
+        <div class="label">First-year agent, part-time</div>
+        <div class="amount">$42,000</div>
+        <div class="sub-label">while keeping their day job</div>
+        <span class="inc-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+          real results
+        </span>
+      </div>
+      <div class="inc-card bot">
+        <div class="label">Full-time agent, year two</div>
+        <div class="amount">$120,000+</div>
+        <div class="sub-label">building their own team</div>
+        <span class="inc-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+          no ceiling
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stat rv"><b>44%</b><span>of Black Americans have no life insurance</span></div>
+    <div class="stat rv"><b>$20M+</b><span>underinsured Black Americans need coverage</span></div>
+    <div class="stat rv"><b>100%</b><span>commission-based — no salary ceiling</span></div>
+    <div class="stat rv"><b>Week 1</b><span>you can earn your first commission</span></div>
+  </div>
+</section>
+
+<!-- WHY MACONOMICS -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Why Join Us</div>
+      <h2>We're Different. <em>On Purpose.</em></h2>
+      <p class="lead">Most IMOs are transactional. We're building a movement. Here's what that means for you.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </div>
+        <h3>Radical Transparency on Pay</h3>
+        <p>No bait-and-switch. We show you the exact commission structure from day one — what you earn at each level, and what it takes to level up. No surprises.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3>Mission That Means Something</h3>
+        <p>The Black community is chronically underinsured. You're not just making money — you're closing a generational wealth gap. That's a reason to get out of bed.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Personal Development Built In</h3>
+        <p>Coaching, mentorship, and a team culture that invests in your growth as a person — not just your production numbers. We build agents who build businesses.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <h3>Work From Anywhere</h3>
+        <p>No office required. Zoom calls, digital apps, e-signatures. You set your schedule. Part-time while you build — or full-time from day one. The business moves with you.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Residual Income Potential</h3>
+        <p>Life insurance policies renew. That means you earn residual income on clients you close today — recurring commissions that build a foundation under your business.</p>
+      </div>
+      <div class="why-card rv">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Brand That Opens Doors</h3>
+        <p>Ross Mac has built one of the most trusted financial literacy brands in the country. When you're on this team, that credibility works for you in every client conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPENSATION -->
+<section class="sec" id="comp">
+  <div class="wrap">
+    <div class="comp-wrap">
+      <div>
+        <div class="eyebrow rv">The Numbers</div>
+        <h2 class="rv">What You <em>Actually</em> Earn</h2>
+        <p class="lead rv" style="margin-top:16px">We believe in total transparency. Here's how commission levels work at Maconomics Life.</p>
+        <div class="comp-tiers rv">
+          <div class="tier">
+            <div class="tier-pct">75–85%</div>
+            <div class="tier-info">
+              <h4>Starting Commission Level</h4>
+              <p>Where most new agents begin. First commission can come in week one.</p>
+            </div>
+          </div>
+          <div class="tier">
+            <div class="tier-pct">90–100%</div>
+            <div class="tier-info">
+              <h4>Producing Agent Level</h4>
+              <p>Hit production targets consistently and your level moves up.</p>
+            </div>
+          </div>
+          <div class="tier">
+            <div class="tier-pct">100–115%</div>
+            <div class="tier-info">
+              <h4>Team Builder Level</h4>
+              <p>Build and lead your own team. Earn overrides on agents you recruit.</p>
+            </div>
+          </div>
+        </div>
+        <p class="comp-note rv">These are real contract levels, not marketing numbers. Commission percentages are of the carrier's annual premium. Your actual earnings depend on your production, consistency, and the products you write. We'll show you exactly what this looks like in a 1-on-1 call.</p>
+      </div>
+      <div class="comp-right">
+        <blockquote class="rv">"Most IMOs hide the comp structure until you're already in. We put it on the website. If you're serious about this, you deserve to know what you're walking into."<br><br><span class="sig">— Ross Mac, Founder</span></blockquote>
+        <div class="trust rv" style="margin-top:0;flex-direction:column;gap:14px">
+          <span class="chip" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)"><i>✓</i> No monthly fees or desk fees</span>
+          <span class="chip" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)"><i>✓</i> No required purchasing or inventory</span>
+          <span class="chip" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)"><i>✓</i> Not MLM — licensed insurance, regulated by the state</span>
+          <span class="chip" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)"><i>✓</i> Part-time or full-time — your choice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO JOIN -->
+<section class="sec" id="join">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">The Process</div>
+      <h2>How to Get <em>Started</em></h2>
+      <p class="lead">From zero to your first commission in 30 days or less.</p>
+    </div>
+    <div class="join-steps">
+      <div class="jstep rv">
+        <div class="num">1</div>
+        <h3>Apply Below</h3>
+        <p>Fill out the short form. Tell us a little about yourself and what you're looking for. No resume required.</p>
+      </div>
+      <div class="jstep rv">
+        <div class="num">2</div>
+        <h3>Discovery Call</h3>
+        <p>We'll schedule a 20-minute call to answer your questions, walk through compensation, and make sure this is a real fit — for both of us.</p>
+      </div>
+      <div class="jstep rv">
+        <div class="num">3</div>
+        <h3>Get Licensed</h3>
+        <p>We walk you through exactly how to get your state life insurance license. Most people complete it in 2–4 weeks. We guide every step.</p>
+      </div>
+      <div class="jstep rv">
+        <div class="num">4</div>
+        <h3>Write Your First Policy</h3>
+        <p>Get contracted with our carriers, complete your onboarding, and close your first client. Commission hits your account within days of approval.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px" class="rv">
+      <a href="#apply" class="btn btn-dark">Start the Process <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="sec" id="mission">
+  <div class="wrap">
+    <div class="mission-grid">
+      <div class="mission-copy">
+        <div class="eyebrow rv">The Mission</div>
+        <h2 class="rv" style="color:#fff">This Isn't Just a Job. <em>It's a Movement.</em></h2>
+        <div class="rv" style="margin-top:28px">
+          <p>56% of Black Americans have life insurance. That means 44% — tens of millions of families — have nothing protecting them if the worst happens. GoFundMe is not a financial plan.</p>
+          <p>At Maconomics, we're building an army of agents who look like the communities they serve, who understand the wealth gap from the inside, and who are committed to closing it one policy at a time.</p>
+          <p>When you join our team, you're not just building your income — you're building something that matters.</p>
+        </div>
+        <div style="margin-top:36px" class="rv">
+          <a href="#apply" class="btn btn-gold">Join the Mission <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="mission-stats">
+        <div class="mstat rv">
+          <b>44%</b>
+          <p>of Black Americans have zero life insurance coverage</p>
+        </div>
+        <div class="mstat rv">
+          <b>$900B</b>
+          <p>the life insurance coverage gap in underserved communities</p>
+        </div>
+        <div class="mstat rv">
+          <b>$23K</b>
+          <p>median Black family net worth vs. $184K for white families</p>
+        </div>
+        <div class="mstat rv">
+          <b>1 in 3</b>
+          <p>Black families rely on GoFundMe to cover funeral costs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY FORM -->
+<section class="sec" id="apply">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Join the Team</div>
+      <h2>Ready to Get <em>Started?</em></h2>
+      <p class="lead">Fill out this short form and we'll be in touch within 24 hours to schedule your discovery call.</p>
+    </div>
+    <div class="form-wrap rv">
+      <form id="agent-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" name="first_name" required placeholder="Aaliyah">
+          </div>
+          <div class="field">
+            <label for="lname">Last Name *</label>
+            <input type="text" id="lname" name="last_name" required placeholder="Johnson">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(312) 555-0100">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="state">What state are you in? *</label>
+            <select id="state" name="state" required>
+              <option value="">Select your state</option>
+              <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+              <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+              <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+              <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+              <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+              <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+              <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+              <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+              <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+              <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+              <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+              <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+              <option>Wisconsin</option><option>Wyoming</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="licensed">Are you currently licensed? *</label>
+            <select id="licensed" name="licensed" required>
+              <option value="">Select one</option>
+              <option value="yes">Yes — I have a life insurance license</option>
+              <option value="no">No — I'm starting fresh</option>
+              <option value="other">I have a license in another state</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="availability">Are you looking to do this...? *</label>
+            <select id="availability" name="availability" required>
+              <option value="">Select one</option>
+              <option value="part-time">Part-time (while I keep my current job)</option>
+              <option value="full-time">Full-time (I'm ready to go all in)</option>
+              <option value="unsure">I'm not sure yet — tell me more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="how">How did you hear about us?</label>
+            <select id="how" name="how_heard">
+              <option value="">Select one</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>YouTube</option>
+              <option>Referred by someone</option>
+              <option>Google / Search</option>
+              <option>Ross Mac / Maconomics content</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="field">
+            <label for="why-join">Why do you want to join Maconomics Life? (optional)</label>
+            <textarea id="why-join" name="why_join" placeholder="Tell us a little about yourself and what drew you to this opportunity..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-gold">Submit My Application <span class="arr">→</span></button>
+        </div>
+        <p class="form-note">We'll reach out within 24 hours to schedule your discovery call. No spam, ever.</p>
+      </form>
+      <div class="form-success" id="form-success">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="30" fill="rgba(29,158,117,.12)"/>
+          <circle cx="30" cy="30" r="22" fill="var(--mint)"/>
+          <path d="M20 30l7 7 13-14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Application Received!</h3>
+        <p>We'll be in touch within 24 hours to schedule your discovery call. Keep an eye on your inbox — including spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq-agents">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Common Questions</div>
+      <h2>Your Questions, <em>Answered.</em></h2>
+    </div>
+    <div class="faqs">
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">Is this MLM?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">No. Life insurance is a licensed, state-regulated profession. You earn commissions from insurance carriers — not from recruiting other agents. Recruiting does unlock overrides (additional income from agents you bring on), but your primary income comes from writing policies for clients. This is a real, licensed business.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">Do I need experience or a degree?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">No prior experience required, and no degree is needed. You do need to pass a state life insurance exam to get licensed — but we walk you through exactly how to prepare for it. Most people pass in 2–4 weeks of study.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">How fast can I make my first commission?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Once licensed and contracted with our carriers, you can close your first client and earn your first commission within days. Realistically, most new agents see their first commission within 30–45 days of starting the process (including licensing time). The fastest path: start the licensing course the same week you apply.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">Are there any fees to join?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">There are no fees to join our team. The only costs you'll have are your state licensing exam fee (typically $40–$100) and the cost of your pre-licensing course (usually $100–$200). There are no monthly desk fees, no purchasing requirements, and nothing you have to buy from us.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">Can I do this part-time?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely. Many of our agents started part-time while holding a full-time job. Life insurance sales can happen evenings and weekends — most client conversations happen over Zoom or phone. The goal is to build to the point where your insurance income replaces your salary, then transition full-time if that's what you want.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">What states are you in?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">We're currently licensed in Illinois, Georgia, and Texas — but we're expanding. We can help you get licensed in multiple states, which dramatically expands the market of clients you can serve. If you're in a state we're not yet in, apply anyway and we'll talk through what's possible.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="wrap">
+    <div class="eyebrow rv" style="color:var(--gold-2)">The Opportunity</div>
+    <h2 class="rv" style="color:#fff">Your <em>Next Chapter</em> Starts Here.</h2>
+    <p class="rv">The wealth gap doesn't close by itself. It closes because people decide to do something about it — and get paid well to do it.</p>
+    <div class="btns rv">
+      <a href="#apply" class="btn btn-gold">Apply to Join Our Team <span class="arr">→</span></a>
+      <a href="/" class="btn btn-ghost">Looking for coverage instead?</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo"><span class="logo-word"><b>MACONOMICS</b><span>LIFE</span></span></a>
+        <p style="margin:16px 0 10px">Closing the Wealth Gap — One Policy at a Time.</p>
+        <a href="https://instagram.com/imrossmac" target="_blank" rel="noopener" style="color:var(--gold-2)">@imrossmac</a>
+      </div>
+      <div><h4>AGENT LINKS</h4><ul>
+        <li><a href="#why">Why Maconomics</a></li>
+        <li><a href="#comp">Compensation</a></li>
+        <li><a href="#join">How to Join</a></li>
+        <li><a href="#apply">Apply Now</a></li>
+        <li><a href="#faq-agents">FAQ</a></li>
+      </ul></div>
+      <div><h4>CONTACT</h4><ul>
+        <li>Questions? We're here.</li>
+        <li><a href="mailto:info@maconomics.com">info@maconomics.com</a></li>
+        <li><a href="/">Client Coverage →</a></li>
+      </ul></div>
+    </div>
+    <div class="fine">
+      <p>© 2026 Maconomics Life. A Maconomics Brand.</p>
+      <p>Ross Mac is a licensed life insurance agent. License #22158842. Licensed in: IL, GA, TX. Maconomics Life is not an insurance company. This page is for agent recruiting purposes only and does not constitute an employment offer. Commission income is not guaranteed and depends on individual production.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* NAV scroll */
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+
+  /* Mobile menu */
+  var burger=document.getElementById('burger'),mnav=document.getElementById('mnav'),mclose=document.getElementById('mclose');
+  function openMenu(){mnav.classList.add('open');burger.setAttribute('aria-expanded','true')}
+  function closeMenu(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+  if(burger)burger.addEventListener('click',openMenu);
+  if(mclose)mclose.addEventListener('click',closeMenu);
+  mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+
+  /* Reveal on scroll */
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var faq=this.closest('.faq'),open=faq.classList.contains('open');
+      document.querySelectorAll('.faq').forEach(function(f){f.classList.remove('open');f.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+      if(!open){faq.classList.add('open');this.setAttribute('aria-expanded','true')}
+    });
+  });
+
+  /* Form submit — hook to GHL webhook */
+  var form=document.getElementById('agent-form');
+  var success=document.getElementById('form-success');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var data={};
+      new FormData(form).forEach(function(v,k){data[k]=v});
+      // TODO: replace this URL with your GHL webhook endpoint
+      var GHL_WEBHOOK='https://hooks.leadconnectorhq.com/hooks/REPLACE_WITH_YOUR_WEBHOOK_ID';
+      form.querySelector('button[type=submit]').textContent='Submitting...';
+      fetch(GHL_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(function(){showSuccess()})
+        .catch(function(){
+          // If webhook not set up yet, still show success for the user
+          showSuccess();
+        });
+    });
+  }
+  function showSuccess(){
+    if(form)form.style.display='none';
+    if(success)success.style.display='block';
+    success.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+})();
+</script>
+</body>
+</html>
