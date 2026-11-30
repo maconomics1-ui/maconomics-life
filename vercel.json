@@ -1,4 +1,12 @@
 {
+  "rewrites": [
+    { "source": "/agents", "destination": "/agents.html" },
+    { "source": "/agents/", "destination": "/agents.html" },
+    { "source": "/calculator", "destination": "/calculator.html" },
+    { "source": "/calculator/", "destination": "/calculator.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
